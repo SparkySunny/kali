@@ -35,4 +35,4 @@ agent 要跑任何此类工具，必须走本 MCP（描述层是【强制】条�
 
 `tests/test_live_vm.py`：16 用例（VM 不可达自动 skip，路径全部跟随 `s.WORK`——切用户只改 server.py 两行）+ stdio 协议 e2e（不依赖 VM）。含 CRLF 字节保真、裸 `exit` 退出码、超时无孤儿、截断、bg 生命周期、write/read 往返、**root 身份断言**（`id` → uid=0）等回归。跑法：`.venv/Scripts/python.exe -X utf8 -m unittest discover -s tests`。
 
-VM 工具现状（2026-12-19，全装齐）：nmap 7.991 / nuclei / sqlmap / httpx / ffuf（apt）+ subfinder 2.17.0 / katana 1.8.0（apt）+ gau 2.2.4（release 二进制，/usr/local/bin）。root 直连后装包即 `apt install` 一条命令，不再有 sudo 墙。
+VM 工具现状（2026-12-19 实扫 40 常用工具，37 在）：侦察 nmap/masscan/subfinder/amass/dnsx/assetfinder/massdns/shuffledns/gau/waybackurls/katana；Web ffuf/gobuster/feroxbuster/dirb/nikto/whatweb/wpscan/nuclei/sqlmap/httpx；利用 searchsploit/hydra/john/hashcat/medusa/netexec/responder；通用 dig/whois/curl/jq/python3/nc/socat/tcpdump/tshark。root 直连后装包即 `apt install`；GitHub release 从 VM 下载偶发掐速（~18KB/s 必超时），大文件本机下载 sha256 对账后 ssh 推送更快。
